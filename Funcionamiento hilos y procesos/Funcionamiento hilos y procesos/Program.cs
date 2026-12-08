@@ -4,7 +4,12 @@ using System.Threading;
 class Saludo
 {
     private readonly string nombre;
-    public Saludo(string nombre) { this.nombre = nombre; }
+
+    public Saludo(string nombre)
+    {
+        this.nombre = nombre;
+    }
+
     public void Run()
     {
         for (int i = 1; i <= 3; i++)
@@ -27,6 +32,9 @@ class Ej1
 
         hiloAna.Start();
         hiloBeto.Start();
+
+        hiloAna.Join();
+        hiloBeto.Join();
 
         Console.WriteLine("Fin de Main");
     }
