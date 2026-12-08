@@ -6,13 +6,12 @@ class Ejercicio2
     static void Imprimir(bool esPar)
     {
         int inicio = esPar ? 0 : 1;
-        int limite = esPar ? 10 : 9;
+        int limite = esPar ? 1000 : 999;
         string nombre = Thread.CurrentThread.Name;
 
         for (int i = inicio; i <= limite; i += 2)
         {
             Console.WriteLine($"{nombre}: {i}");
-            Thread.Sleep(100);
         }
     }
 
