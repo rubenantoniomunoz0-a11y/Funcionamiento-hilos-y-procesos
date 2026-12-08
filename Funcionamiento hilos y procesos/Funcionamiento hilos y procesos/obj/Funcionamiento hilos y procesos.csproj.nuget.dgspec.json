@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rubenantoniomunoz0\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj": {}
+    "C:\\Users\\usuario\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rubenantoniomunoz0\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj": {
+    "C:\\Users\\usuario\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rubenantoniomunoz0\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj",
+        "projectUniqueName": "C:\\Users\\usuario\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj",
         "projectName": "Funcionamiento hilos y procesos",
-        "projectPath": "C:\\Users\\rubenantoniomunoz0\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj",
-        "packagesPath": "C:\\Users\\rubenantoniomunoz0\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rubenantoniomunoz0\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\obj\\",
+        "projectPath": "C:\\Users\\usuario\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos.csproj",
+        "packagesPath": "C:\\Users\\usuario\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\usuario\\Documents\\GitHub\\Funcionamiento-hilos-y-procesos\\Funcionamiento hilos y procesos\\Funcionamiento hilos y procesos\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\rubenantoniomunoz0\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\usuario\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -41,7 +41,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -63,7 +63,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
