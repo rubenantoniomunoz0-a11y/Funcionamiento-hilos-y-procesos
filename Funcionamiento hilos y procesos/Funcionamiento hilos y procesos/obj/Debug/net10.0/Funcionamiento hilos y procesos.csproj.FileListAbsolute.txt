@@ -1,0 +1,15 @@
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\bin\Debug\net10.0\Funcionamiento hilos y procesos.exe
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\bin\Debug\net10.0\Funcionamiento hilos y procesos.deps.json
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\bin\Debug\net10.0\Funcionamiento hilos y procesos.runtimeconfig.json
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\bin\Debug\net10.0\Funcionamiento hilos y procesos.dll
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\bin\Debug\net10.0\Funcionamiento hilos y procesos.pdb
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.AssemblyInfoInputs.cache
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.AssemblyInfo.cs
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.csproj.CoreCompileInputs.cache
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.sourcelink.json
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.dll
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\refint\Funcionamiento hilos y procesos.dll
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.pdb
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\Funcionamiento hilos y procesos.genruntimeconfig.cache
+C:\Users\usuario\Documents\GitHub\Funcionamiento-hilos-y-procesos\Funcionamiento hilos y procesos\Funcionamiento hilos y procesos\obj\Debug\net10.0\ref\Funcionamiento hilos y procesos.dll
