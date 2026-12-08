@@ -55,7 +55,6 @@ class Ejercicio3
         long total = 0;
         for (int i = 0; i < numHilos; i++)
         {
-            hilos[i].Join();
             total += sumadores[i].Resultado;
         }
 

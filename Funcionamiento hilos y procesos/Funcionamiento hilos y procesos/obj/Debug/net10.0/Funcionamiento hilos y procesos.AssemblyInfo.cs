@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Funcionamiento hilos y procesos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bbdac0e24c536dfea5d8abdac7ce46ea2321b42")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4037297484880766849551e3fd2458434f28880")]
 [assembly: System.Reflection.AssemblyProductAttribute("Funcionamiento hilos y procesos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Funcionamiento hilos y procesos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
