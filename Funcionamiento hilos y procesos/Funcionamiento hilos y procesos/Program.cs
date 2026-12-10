@@ -7,7 +7,6 @@
         Console.WriteLine(t.ThreadState);   // (1)
         t.Start();
         Console.WriteLine(t.ThreadState);   // (2)
-        Thread.Sleep(100);
         Console.WriteLine(t.ThreadState);   // (3)
         t.Join();
         Console.WriteLine(t.ThreadState);   // (4)
