@@ -1,10 +1,17 @@
-﻿class Contador
+﻿using System;
+using System.Threading;
+
+class Contador
 {
     public int Valor;
+    private readonly object cerrojo = new object();
 
     public void Incrementar()
     {
-        Valor++;
+        lock (cerrojo)
+        {
+            Valor++;
+        }
     }
 }
 
@@ -26,6 +33,7 @@ class Ej5
             });
             t[i].Start();
         }
+
         foreach (Thread h in t)
             h.Join();
 
