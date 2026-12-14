@@ -4,14 +4,10 @@ using System.Threading;
 class Contador
 {
     public int Valor;
-    private readonly object cerrojo = new object();
 
     public void Incrementar()
     {
-        lock (cerrojo)
-        {
-            Valor++;
-        }
+        Interlocked.Increment(ref Valor);
     }
 }
 
