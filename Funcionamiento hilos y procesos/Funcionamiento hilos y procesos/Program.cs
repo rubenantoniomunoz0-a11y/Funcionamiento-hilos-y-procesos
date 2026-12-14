@@ -21,6 +21,8 @@ class Cuenta
         lock (cerrojo)
         {
             saldo += cantidad;
+            Console.WriteLine($"Ingresado {cantidad}. Saldo actual: {saldo}");
+            Monitor.PulseAll(cerrojo);
         }
     }
 
@@ -28,7 +30,13 @@ class Cuenta
     {
         lock (cerrojo)
         {
+            while (saldo < cantidad)
+            {
+                Console.WriteLine($"No hay saldo suficiente ({saldo}) para retirar {cantidad}. Esperando...");
+                Monitor.Wait(cerrojo);
+            }
             saldo -= cantidad;
+            Console.WriteLine($"Retirado {cantidad}. Saldo actual: {saldo}");
         }
     }
 }
@@ -37,15 +45,24 @@ class Ej6
 {
     static void Main()
     {
-        Cuenta c = new Cuenta(10000);
-        Thread ing = new Thread(() => { for (int i = 0; i < 500000; i++) c.Ingresar(10); });
-        Thread ret = new Thread(() => { for (int i = 0; i < 500000; i++) c.Retirar(10); });
+        Cuenta c = new Cuenta(0);
 
-        ing.Start();
+        Thread ret = new Thread(() => c.Retirar(50));
+        Thread ing = new Thread(() =>
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                c.Ingresar(10);
+                Thread.Sleep(100);
+            }
+        });
+
         ret.Start();
-        ing.Join();
-        ret.Join();
+        ing.Start();
 
-        Console.WriteLine($"Saldo final: {c.Saldo} (esperado 10000)");
+        ret.Join();
+        ing.Join();
+
+        Console.WriteLine($"Saldo final: {c.Saldo} (esperado 0)");
     }
 }
