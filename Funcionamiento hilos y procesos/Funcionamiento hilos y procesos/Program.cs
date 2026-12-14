@@ -1,22 +1,35 @@
-﻿class Cuenta
+﻿using System;
+using System.Threading;
+
+class Cuenta
 {
     private int saldo;
+    private readonly object cerrojo = new object();
 
     public Cuenta(int inicial)
     {
         saldo = inicial;
     }
 
-    public int Saldo { get { return saldo; } }
+    public int Saldo
+    {
+        get { lock (cerrojo) { return saldo; } }
+    }
 
     public void Ingresar(int cantidad)
     {
-        saldo += cantidad;
+        lock (cerrojo)
+        {
+            saldo += cantidad;
+        }
     }
 
     public void Retirar(int cantidad)
     {
-        saldo -= cantidad;
+        lock (cerrojo)
+        {
+            saldo -= cantidad;
+        }
     }
 }
 
