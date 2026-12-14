@@ -22,7 +22,6 @@ class Cuenta
         {
             saldo += cantidad;
             Console.WriteLine($"Ingresado {cantidad}. Saldo actual: {saldo}");
-            Monitor.PulseAll(cerrojo);
         }
     }
 
