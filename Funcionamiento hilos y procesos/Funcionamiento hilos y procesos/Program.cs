@@ -1,10 +1,76 @@
-﻿namespace Funcionamiento_hilos_y_procesos
+﻿using System;
+using System.Threading;
+
+class Cola
 {
-    internal class Program
+    private readonly int[] datos;
+    private int sigEnt, sigSal, ocupados;
+    private readonly object cerrojo = new object();
+
+    public Cola(int tam)
     {
-        static void Main(string[] args)
+        datos = new int[tam];
+    }
+
+    public void Almacenar(int x)
+    {
+        lock (cerrojo)
         {
-            Console.WriteLine("Hello, World!");
+            while (ocupados == datos.Length)
+                Monitor.Wait(cerrojo);
+            datos[sigEnt] = x;
+            sigEnt = (sigEnt + 1) % datos.Length;
+            ocupados++;
+            Monitor.PulseAll(cerrojo);
         }
+    }
+
+    public int Extraer()
+    {
+        lock (cerrojo)
+        {
+            while (ocupados == 0)
+                Monitor.Wait(cerrojo);
+            int x = datos[sigSal];
+            sigSal = (sigSal + 1) % datos.Length;
+            ocupados--;
+            Monitor.PulseAll(cerrojo);
+            return x;
+        }
+    }
+}
+
+class Ej7
+{
+    static void Main()
+    {
+        Cola buffer = new Cola(3);
+        long[] suma = new long[2];
+
+        Thread prod = new Thread(() =>
+        {
+            for (int v = 0; v < 20; v++)
+                buffer.Almacenar(v);
+        });
+
+        Thread[] cons = new Thread[2];
+        for (int k = 0; k < 2; k++)
+        {
+            int id = k;
+            cons[k] = new Thread(() =>
+            {
+                for (int n = 0; n < 10; n++)
+                    suma[id] += buffer.Extraer();
+            });
+        }
+
+        prod.Start();
+        foreach (Thread c in cons)
+            c.Start();
+        prod.Join();
+        foreach (Thread c in cons)
+            c.Join();
+
+        Console.WriteLine($"Consumidor 0: {suma[0]}  Consumidor 1: {suma[1]}  Total: {suma[0] + suma[1]}");
     }
 }
