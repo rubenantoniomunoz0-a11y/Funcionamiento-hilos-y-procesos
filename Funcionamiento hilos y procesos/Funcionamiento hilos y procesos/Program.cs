@@ -44,7 +44,7 @@ class Ej7
 {
     static void Main()
     {
-        Cola buffer = new Cola(3);
+        Cola buffer = new Cola(1);
         long[] suma = new long[2];
 
         Thread prod = new Thread(() =>
