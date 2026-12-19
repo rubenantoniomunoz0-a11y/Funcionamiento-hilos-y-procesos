@@ -36,7 +36,7 @@ class Ejercicio3
             datos[i] = i + 1;
         }
 
-        int numHilos = 4;
+        int numHilos = 8;
         int tamTramo = 1000 / numHilos;
 
         Sumador[] sumadores = new Sumador[numHilos];
