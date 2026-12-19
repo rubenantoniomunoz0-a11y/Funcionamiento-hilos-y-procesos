@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Funcionamiento hilos y procesos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e44fe8b3293e14ca494fbf03d6e07a8773e5d923")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b01c4fdafc42327f4f0919f7dddba717190ae994")]
 [assembly: System.Reflection.AssemblyProductAttribute("Funcionamiento hilos y procesos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Funcionamiento hilos y procesos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
