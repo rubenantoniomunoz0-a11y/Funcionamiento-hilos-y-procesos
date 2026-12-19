@@ -1,76 +1,56 @@
 ﻿using System;
 using System.Threading;
 
-class Cola
-{
-    private readonly int[] datos;
-    private int sigEnt, sigSal, ocupados;
-    private readonly object cerrojo = new object();
-
-    public Cola(int tam)
-    {
-        datos = new int[tam];
-    }
-
-    public void Almacenar(int x)
-    {
-        lock (cerrojo)
-        {
-            while (ocupados == datos.Length)
-                Monitor.Wait(cerrojo);
-            datos[sigEnt] = x;
-            sigEnt = (sigEnt + 1) % datos.Length;
-            ocupados++;
-            Monitor.PulseAll(cerrojo);
-        }
-    }
-
-    public int Extraer()
-    {
-        lock (cerrojo)
-        {
-            while (ocupados == 0)
-                Monitor.Wait(cerrojo);
-            int x = datos[sigSal];
-            sigSal = (sigSal + 1) % datos.Length;
-            ocupados--;
-            Monitor.PulseAll(cerrojo);
-            return x;
-        }
-    }
-}
-
-class Ej7
+class Program
 {
     static void Main()
     {
-        Cola buffer = new Cola(1);
-        long[] suma = new long[2];
+        Banco banco = new Banco();
+        BufferTransacciones buffer = new BufferTransacciones(10);
+        Random rnd = new Random();
 
-        Thread prod = new Thread(() =>
+        Thread lector = new Thread(() =>
         {
-            for (int v = 0; v < 20; v++)
-                buffer.Almacenar(v);
+            for (int i = 0; i < 200; i++)
+            {
+                int origen = rnd.Next(0, 5);
+                int destino;
+                do
+                {
+                    destino = rnd.Next(0, 5);
+                } while (destino == origen);
+
+                int cantidad = rnd.Next(1, 601);
+                buffer.Almacenar(new Transaccion(origen, destino, cantidad));
+            }
+            for (int i = 0; i < 3; i++)
+                buffer.Almacenar(null);
         });
 
-        Thread[] cons = new Thread[2];
-        for (int k = 0; k < 2; k++)
+        Thread[] trabajadores = new Thread[3];
+        for (int i = 0; i < 3; i++)
         {
-            int id = k;
-            cons[k] = new Thread(() =>
+            trabajadores[i] = new Thread(() =>
             {
-                for (int n = 0; n < 10; n++)
-                    suma[id] += buffer.Extraer();
+                while (true)
+                {
+                    Transaccion t = buffer.Extraer();
+                    if (t == null) break;
+                    banco.Transferir(t);
+                }
             });
         }
 
-        prod.Start();
-        foreach (Thread c in cons)
-            c.Start();
-        prod.Join();
-        foreach (Thread c in cons)
-            c.Join();
+        lector.Start();
+        foreach (Thread t in trabajadores) t.Start();
+        lector.Join();
+        foreach (Thread t in trabajadores) t.Join();
 
-        Console.WriteLine($"Consumidor 0: {suma[0]}  Consumidor 1: {suma[1]}  Total: {suma[0] + suma[1]}");
+        int sumaSaldos = 0;
+        for (int i = 0; i < 5; i++)
+            sumaSaldos += banco.Cuentas[i].Saldo;
+
+        Console.WriteLine($"Suma saldos: {sumaSaldos} (esperado 5000)");
+        Console.WriteLine($"Aplicadas: {200 - banco.Rechazadas}  Rechazadas: {banco.Rechazadas}  Total: 200");
     }
 }
